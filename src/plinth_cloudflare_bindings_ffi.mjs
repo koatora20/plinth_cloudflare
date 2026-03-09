@@ -51,3 +51,12 @@ export function cast_to_r2_bucket(raw) {
     typeof raw.list === 'function';
   return isBucket ? new Ok(raw) : new Error()
 }
+
+export function cast_to_kv_namespace(raw) {
+  const isNamespace = raw &&
+    typeof raw.get === 'function' &&
+    typeof raw.put === 'function' &&
+    typeof raw.delete === 'function' &&
+    typeof raw.list === 'function';
+  return isNamespace ? new Ok(raw) : new Error()
+}
